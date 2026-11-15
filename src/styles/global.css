@@ -78,6 +78,7 @@
   .essay :not(pre) > code { @apply text-[0.9em] px-1.5 py-0.5 rounded bg-rule/50 dark:bg-rule-dark; }
   .essay pre { @apply p-4 rounded-xl overflow-x-auto text-sm leading-relaxed; }
   .essay .chart-title { @apply text-base md:text-lg font-semibold text-ink dark:text-ink-dark mb-3; }
+  .essay .chart-source { @apply text-sm text-muted dark:text-muted-dark mt-2 mb-0; }
   .essay .chart picture { display: block; margin-inline: auto; max-width: 25rem; }
   @media (min-width: 640px) { .essay .chart picture { max-width: 40rem; } }
   .essay .chart img { display: block; width: 100%; height: auto; border: 0; border-radius: 0; }

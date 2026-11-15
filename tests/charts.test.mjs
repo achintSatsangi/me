@@ -5,7 +5,7 @@ import { CHARTS } from '../scripts/charts.mjs';
 import { THEMES } from '../scripts/chart-theme.mjs';
 
 const CHART_DIR = 'public/images/charts';
-const ESSAYS = ['src/content/writing/ai-coding-bill-wrong-reason.md'];
+const ESSAYS = ['src/content/writing/ai-coding-bill-wrong-reason.md', 'src/content/writing/i-solved-it-with-claude.md'];
 const charts = CHARTS.map((c) => c.name);
 const variants = ['light', 'dark', 'light-narrow', 'dark-narrow'];
 

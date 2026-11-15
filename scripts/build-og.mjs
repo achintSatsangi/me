@@ -2,6 +2,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { chromium } from '@playwright/test';
 import sharp from 'sharp';
+import { alertsCoverSvg, COVER, OG } from './alerts-cover.mjs';
 
 const SIZE = { width: 1200, height: 630 };
 const PAPER = '#FBFBFD';
@@ -41,8 +42,18 @@ async function shootDeckSlideOne(browser, out) {
   await page.close();
 }
 
+async function writeCover(browser, theme, out) {
+  const page = await browser.newPage({ viewport: { width: COVER.w, height: COVER.h }, colorScheme: theme });
+  await page.setContent(`<style>body{margin:0}</style>${alertsCoverSvg(theme, COVER)}`);
+  writeFileSync(out, await sharp(await page.screenshot()).webp({ quality: 85 }).toBuffer());
+  await page.close();
+}
+
 const browser = await chromium.launch();
 await shoot(browser, defaultCard(), 'public/og-default.png');
 await shoot(browser, chartCard('public/images/charts/spend-billing-light.svg'), 'public/images/writing/ai-coding-bill-wrong-reason-og.png');
+await writeCover(browser, 'light', 'public/images/writing/i-solved-it-with-claude-cover-light.webp');
+await writeCover(browser, 'dark', 'public/images/writing/i-solved-it-with-claude-cover-dark.webp');
+await shoot(browser, `<style>body{margin:0}</style>${alertsCoverSvg('light', OG)}`, 'public/images/writing/i-solved-it-with-claude-og.png');
 await shootDeckSlideOne(browser, 'public/images/writing/ai-adoption-story-og.png');
 await browser.close();
