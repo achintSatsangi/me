@@ -4,6 +4,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import config from '../astro.config.mjs';
 import { BASE } from '../base.mjs';
+import { sectionId } from '../src/lib/section-id.js';
 
 const root = config.outDir ?? './dist';
 const list = readFileSync(join(root, 'writing/index.html'), 'utf8');
@@ -51,4 +52,18 @@ for (const { id } of essays.filter((e) => !e.cover)) {
 
 test('the ThePrint list carries no cover images', () => {
   assert.doesNotMatch(list.slice(list.indexOf('id="panel-theprint"')), /data-testid="essay-cover"/);
+});
+
+test('update line links to the section anchor, only on updated essays, and the anchor exists in the essay', () => {
+  for (const { id } of essays) {
+    const fm = readFileSync(join('src/content/writing', `${id}.md`), 'utf8');
+    const section = fm.match(/^updateSection: (.+)$/m)?.[1];
+    const html = itemFor(id);
+    if (!section) { assert.doesNotMatch(html, /essay-update/, id); continue; }
+    const anchor = sectionId(section);
+    assert.ok(html.includes(`href="${BASE}/writing/${id}/#${anchor}"`), id);
+    const page = readFileSync(join(root, `writing/${id}/index.html`), 'utf8');
+    assert.match(page, new RegExp(`<h2 id="${anchor}"`), id);
+    assert.ok(page.includes(`href="#${anchor}"`), id);
+  }
 });

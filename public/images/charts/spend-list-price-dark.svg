@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 476" width="640" height="476" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, system-ui, sans-serif" font-size="14" aria-hidden="true">
+<rect x="64" y="62" width="58.3" height="240" fill="#8FA0B0" fill-opacity="0.16"/>
+<text x="93.2" y="54" text-anchor="middle" fill="#E5E5EA" font-weight="600">Cap</text>
+<rect x="122.3" y="62" width="140" height="240" fill="#F28E56" fill-opacity="0.2"/>
+<text x="192.3" y="54" text-anchor="middle" fill="#E5E5EA" font-weight="600">Uncapped</text>
+<rect x="274" y="62" width="350" height="240" fill="#3DC9A0" fill-opacity="0.16"/>
+<text x="449" y="54" text-anchor="middle" fill="#E5E5EA" font-weight="600">250k</text>
+<line x1="64" x2="624" y1="302" y2="302" stroke="#2C2C2E" stroke-width="1"/>
+<text x="56" y="306.5" text-anchor="end" fill="#9A9AA0">0</text>
+<line x1="64" x2="624" y1="242" y2="242" stroke="#2C2C2E" stroke-width="1"/>
+<text x="56" y="246.5" text-anchor="end" fill="#9A9AA0">100</text>
+<line x1="64" x2="624" y1="182" y2="182" stroke="#2C2C2E" stroke-width="1"/>
+<text x="56" y="186.5" text-anchor="end" fill="#9A9AA0">200</text>
+<line x1="64" x2="624" y1="122" y2="122" stroke="#2C2C2E" stroke-width="1"/>
+<text x="56" y="126.5" text-anchor="end" fill="#9A9AA0">300</text>
+<line x1="64" x2="624" y1="62" y2="62" stroke="#2C2C2E" stroke-width="1"/>
+<text x="56" y="66.5" text-anchor="end" fill="#9A9AA0">400</text>
+<line x1="64" x2="624" y1="302" y2="302" stroke="#9A9AA0" stroke-width="1"/>
+<line x1="69.8" x2="69.8" y1="302" y2="307" stroke="#9A9AA0" stroke-width="1"/>
+<text x="69.8" y="324" text-anchor="middle" fill="#9A9AA0">28 Sep</text>
+<line x1="233.2" x2="233.2" y1="302" y2="307" stroke="#9A9AA0" stroke-width="1"/>
+<text x="233.2" y="324" text-anchor="middle" fill="#9A9AA0">12 Oct</text>
+<line x1="396.5" x2="396.5" y1="302" y2="307" stroke="#9A9AA0" stroke-width="1"/>
+<text x="396.5" y="324" text-anchor="middle" fill="#9A9AA0">26 Oct</text>
+<line x1="559.8" x2="559.8" y1="302" y2="307" stroke="#9A9AA0" stroke-width="1"/>
+<text x="559.8" y="324" text-anchor="middle" fill="#9A9AA0">9 Nov</text>
+<text transform="translate(14 182) rotate(-90)" text-anchor="middle" fill="#9A9AA0">Daily spend at list price (uncapped average = 100)</text>
+<line x1="279.8" x2="279.8" y1="38" y2="302" stroke="#E5E5EA" stroke-width="2"/>
+<text x="273.8" y="32" text-anchor="end" fill="#E5E5EA">Setting changed</text>
+<line x1="408.2" x2="408.2" y1="38" y2="302" stroke="#E5E5EA" stroke-width="1.5" stroke-dasharray="2 3"/>
+<text x="414.2" y="32" text-anchor="start" fill="#E5E5EA">Rules added</text>
+<rect x="65.8" y="284.5" width="8.2" height="17.5" fill="#8FA0B0"/>
+<rect x="77.4" y="289.1" width="8.2" height="12.9" fill="#8FA0B0"/>
+<rect x="89.1" y="248.7" width="8.2" height="53.3" fill="#8FA0B0"/>
+<rect x="100.8" y="270.1" width="8.2" height="31.9" fill="#8FA0B0"/>
+<rect x="112.4" y="273.7" width="8.2" height="28.3" fill="#8FA0B0"/>
+<rect x="124.1" y="286.8" width="8.2" height="15.2" fill="#F28E56"/>
+<rect x="135.7" y="269" width="8.2" height="33" fill="#F28E56"/>
+<rect x="147.4" y="281.7" width="8.2" height="20.3" fill="#F28E56"/>
+<rect x="159.1" y="300.4" width="8.2" height="1.6" fill="#F28E56"/>
+<rect x="170.7" y="234.1" width="8.2" height="67.9" fill="#F28E56"/>
+<rect x="182.4" y="106.7" width="8.2" height="195.3" fill="#F28E56"/>
+<rect x="194.1" y="196.7" width="8.2" height="105.3" fill="#F28E56"/>
+<rect x="205.8" y="285.7" width="8.2" height="16.3" fill="#F28E56"/>
+<rect x="217.4" y="245.1" width="8.2" height="56.9" fill="#F28E56"/>
+<rect x="229.1" y="220.2" width="8.2" height="81.8" fill="#F28E56"/>
+<rect x="240.8" y="237.5" width="8.2" height="64.5" fill="#F28E56"/>
+<rect x="252.4" y="240.1" width="8.2" height="61.9" fill="#F28E56"/>
+<rect x="275.8" y="282.7" width="8.2" height="19.3" fill="#3DC9A0"/>
+<rect x="287.4" y="276.1" width="8.2" height="25.9" fill="#3DC9A0"/>
+<rect x="310.8" y="247.6" width="8.2" height="54.4" fill="#3DC9A0"/>
+<rect x="322.4" y="298.6" width="8.2" height="3.4" fill="#3DC9A0"/>
+<rect x="334.1" y="252.9" width="8.2" height="49.1" fill="#3DC9A0"/>
+<rect x="345.8" y="245.2" width="8.2" height="56.8" fill="#3DC9A0"/>
+<rect x="357.4" y="287.3" width="8.2" height="14.7" fill="#3DC9A0"/>
+<rect x="369.1" y="286.9" width="8.2" height="15.1" fill="#3DC9A0"/>
+<rect x="380.8" y="299.2" width="8.2" height="2.8" fill="#3DC9A0"/>
+<rect x="392.4" y="299.9" width="8.2" height="2.1" fill="#3DC9A0"/>
+<rect x="404.1" y="273.7" width="8.2" height="28.3" fill="#3DC9A0"/>
+<rect x="415.8" y="284.4" width="8.2" height="17.6" fill="#3DC9A0"/>
+<rect x="427.4" y="258.3" width="8.2" height="43.7" fill="#3DC9A0"/>
+<rect x="450.8" y="286.7" width="8.2" height="15.3" fill="#3DC9A0"/>
+<rect x="462.4" y="296.8" width="8.2" height="5.2" fill="#3DC9A0"/>
+<rect x="474.1" y="192.4" width="8.2" height="109.6" fill="#3DC9A0"/>
+<rect x="485.8" y="212.8" width="8.2" height="89.2" fill="#3DC9A0"/>
+<rect x="497.4" y="187.9" width="8.2" height="114.1" fill="#3DC9A0"/>
+<rect x="509.1" y="247.6" width="8.2" height="54.4" fill="#3DC9A0"/>
+<rect x="520.7" y="185.5" width="8.2" height="116.5" fill="#3DC9A0"/>
+<rect x="532.4" y="301.2" width="8.2" height="0.8" fill="#3DC9A0"/>
+<rect x="544.1" y="294.1" width="8.2" height="7.9" fill="#3DC9A0"/>
+<rect x="555.7" y="285.4" width="8.2" height="16.6" fill="#3DC9A0"/>
+<rect x="567.4" y="268.9" width="8.2" height="33.1" fill="#3DC9A0"/>
+<rect x="579.1" y="299.4" width="8.2" height="2.6" fill="#3DC9A0"/>
+<rect x="590.7" y="286" width="8.2" height="16" fill="#3DC9A0"/>
+<rect x="602.4" y="296.8" width="8.2" height="5.2" fill="#3DC9A0"/>
+<rect x="614.1" y="300.1" width="8.2" height="1.9" fill="#3DC9A0"/>
+<line x1="64" x2="122.3" y1="273.8" y2="273.8" stroke="#0A0A0C" stroke-width="6"/>
+<line x1="64" x2="122.3" y1="273.8" y2="273.8" stroke="#8FA0B0" stroke-width="3"/>
+<line x1="122.3" x2="262.3" y1="242.6" y2="242.6" stroke="#0A0A0C" stroke-width="6"/>
+<line x1="122.3" x2="262.3" y1="242.6" y2="242.6" stroke="#F28E56" stroke-width="3"/>
+<line x1="274" x2="624" y1="284.6" y2="284.6" stroke="#0A0A0C" stroke-width="6"/>
+<line x1="274" x2="624" y1="284.6" y2="284.6" stroke="#3DC9A0" stroke-width="3"/>
+<line x1="274" x2="624" y1="269" y2="269" stroke="#E5E5EA" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M474.1 179 V173 H528.9 V179" fill="none" stroke="#E5E5EA" stroke-width="1.5"/>
+<text x="501.5" y="150" text-anchor="middle" fill="#E5E5EA" stroke="#0A0A0C" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Build week: 71% of</text>
+<text x="501.5" y="166" text-anchor="middle" fill="#E5E5EA" stroke="#0A0A0C" stroke-width="4" stroke-linejoin="round" paint-order="stroke">spend since 27 Oct</text>
+<text x="64.8" y="267.8" text-anchor="start" fill="#E5E5EA" font-weight="600" stroke="#0A0A0C" stroke-width="4" stroke-linejoin="round" paint-order="stroke">median 47</text>
+<text x="262.5" y="236.6" text-anchor="end" fill="#E5E5EA" font-weight="600" stroke="#0A0A0C" stroke-width="4" stroke-linejoin="round" paint-order="stroke">median 99</text>
+<text x="620" y="263" text-anchor="end" fill="#E5E5EA" font-weight="600" stroke="#0A0A0C" stroke-width="4" stroke-linejoin="round" paint-order="stroke">mean 55</text>
+<text x="620" y="281.6" text-anchor="end" fill="#E5E5EA" font-weight="600" stroke="#0A0A0C" stroke-width="4" stroke-linejoin="round" paint-order="stroke">median 29</text>
+<rect x="56" y="335" width="12" height="12" rx="2" fill="#8FA0B0"/>
+<text x="74" y="346" fill="#E5E5EA">Old cap, 28 Sep–2 Oct, median 47</text>
+<rect x="56" y="357" width="12" height="12" rx="2" fill="#F28E56"/>
+<text x="74" y="368" fill="#E5E5EA">Uncapped, 3–14 Oct, average 100</text>
+<rect x="56" y="379" width="12" height="12" rx="2" fill="#3DC9A0"/>
+<text x="74" y="390" fill="#E5E5EA">Auto-compact 250k, 16 Oct–14 Nov, median 29, average 55</text>
+<text x="74" y="412" fill="#9A9AA0">Index: uncapped average = 100. List price from my transcripts, not the</text>
+<text x="74" y="434" fill="#9A9AA0">billed spend above. Days without use left out; 15 Oct excluded</text>
+<text x="74" y="456" fill="#9A9AA0">(setting written that morning).</text>
+</svg>

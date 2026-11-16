@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import articles from '../../data/articles.json';
 import { formatDate as fmt } from '../../lib/format-date.js';
+import { sectionId } from '../../lib/section-id.js';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const essays = (await getCollection('writing')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
@@ -29,22 +30,23 @@ const switchButton = 'rounded-full px-5 py-2 text-sm font-medium text-accent dar
       <h2 class="meta mb-10">Engineering</h2>
       <div class="space-y-16 max-w-5xl">
         {essays.map((e) => (
-          <article data-testid="essay-item">
-            <a href={`${base}/writing/${e.id}/`} class:list={['block group [background-image:none]', e.data.cover && 'md:grid md:grid-cols-[16rem_1fr] md:gap-10 md:items-start']}>
-              {e.data.cover && (
-                <img src={`${base}/${e.data.cover}`} class:list={[coverClass, e.data.coverDark && 'chart-light']} loading="lazy" decoding="async" width="960" height="640" alt="" data-testid="essay-cover" />
+          <article class:list={['relative group', e.data.cover && 'md:grid md:grid-cols-[16rem_1fr] md:gap-10 md:items-start']} data-testid="essay-item">
+            {e.data.cover && (
+              <img src={`${base}/${e.data.cover}`} class:list={[coverClass, e.data.coverDark && 'chart-light']} loading="lazy" decoding="async" width="960" height="640" alt="" data-testid="essay-cover" />
+            )}
+            {e.data.cover && e.data.coverDark && (
+              <img src={`${base}/${e.data.coverDark}`} class:list={[coverClass, 'chart-dark']} loading="lazy" decoding="async" width="960" height="640" alt="" data-testid="essay-cover-dark" />
+            )}
+            <div>
+              <h3 class="display-md text-2xl md:text-5xl text-ink dark:text-ink-dark group-hover:text-accent dark:group-hover:text-accent-dark transition-colors">
+                <a href={`${base}/writing/${e.id}/`} class="[background-image:none] after:absolute after:inset-0">{e.data.title}</a>
+              </h3>
+              <p class="meta mt-4"><time datetime={e.data.date.toISOString()}>{fmt(e.data.date)}</time> · <span class="text-accent dark:text-accent-dark underline underline-offset-4">Read →</span></p>
+              {e.data.updated && e.data.updateSection && (
+                <p class="meta mt-1 relative w-fit" data-testid="essay-update"><time datetime={e.data.updated.toISOString()}>Updated {fmt(e.data.updated)}</time> · <a href={`${base}/writing/${e.id}/#${sectionId(e.data.updateSection)}`} class="text-accent dark:text-accent-dark underline underline-offset-4 [background-image:none]">{e.data.updateSection} →</a></p>
               )}
-              {e.data.cover && e.data.coverDark && (
-                <img src={`${base}/${e.data.coverDark}`} class:list={[coverClass, 'chart-dark']} loading="lazy" decoding="async" width="960" height="640" alt="" data-testid="essay-cover-dark" />
-              )}
-              <div>
-                <h3 class="display-md text-2xl md:text-5xl text-ink dark:text-ink-dark group-hover:text-accent dark:group-hover:text-accent-dark transition-colors">
-                  {e.data.title}
-                </h3>
-                <p class="meta mt-4"><time datetime={e.data.date.toISOString()}>{fmt(e.data.date)}</time> · <span class="text-accent dark:text-accent-dark underline underline-offset-4">Read →</span></p>
-                <p class="mt-5 body-lg text-muted dark:text-muted-dark max-w-prose">{e.data.description}</p>
-              </div>
-            </a>
+              <p class="mt-5 body-lg text-muted dark:text-muted-dark max-w-prose">{e.data.description}</p>
+            </div>
           </article>
         ))}
       </div>

@@ -22,7 +22,7 @@ function frame(layout, theme, height, body, family = "-apple-system, BlinkMacSys
 
 const bandLabelChoices = [['Opus 4.7', '1'], ['Capped', '2'], ['After update', 'After', '3']];
 
-function render({ layout, theme, bars, colourByBand, first, last, step = 1, hueOrder = [0, 1, 2], bandLabels = bandLabelChoices, labels = [], plotTop, palette, yMax, yStep, yFormat, yTitle, series, bands, mean, markers = [], guide, xTicks, key }) {
+function render({ layout, theme, bars, colourByBand, first, last, step = 1, hueOrder = [0, 1, 2], bandLabels = bandLabelChoices, labels = [], plotTop, palette, yMax, yStep, yFormat, yTitle, series, bands, mean, dashedMean = [], meanOnTop, bandLabelDx = {}, dots, barShare: barShareFor = {}, brackets = [], markers = [], guide, xTicks, key }) {
   const L = { ...LAYOUTS[layout], ...(plotTop !== undefined && { top: plotTop }) };
   const T = { ...THEMES[theme], ...palette?.[theme] };
   const plotW = L.w - L.left - L.right;
@@ -51,7 +51,7 @@ function render({ layout, theme, bars, colourByBand, first, last, step = 1, hueO
       const x0 = edge(b.from, 0);
       const x1 = edge(b.to, 1);
       o.push(`<rect x="${fmt(x0)}" y="${L.top}" width="${fmt(x1 - x0)}" height="${L.plotH}" fill="${T.hues[hueOrder[i]]}" fill-opacity="${T.bandOpacities[hueOrder[i]]}"/>`);
-      if (bandLabels) o.push(`<text x="${fmt((x0 + x1) / 2)}" y="${L.top - 8}" text-anchor="middle" fill="${T.ink}" font-weight="600">${esc(bandLabels[i].find((t) => t.length === 1 || t.length * L.font * 0.6 + 8 <= x1 - x0))}</text>`);
+      if (bandLabels) o.push(`<text x="${fmt((x0 + x1) / 2 + (bandLabelDx[layout]?.[i] ?? 0))}" y="${L.top - 8}" text-anchor="middle" fill="${T.ink}" font-weight="600">${esc((bandLabels[i].find((t) => t.length === 1 || t.length * L.font * 0.6 + 8 <= x1 - x0) ?? bandLabels[i].at(-1)))}</text>`);
     });
   }
   for (let v = 0; v <= yMax; v += yStep) {
@@ -65,12 +65,13 @@ function render({ layout, theme, bars, colourByBand, first, last, step = 1, hueO
   });
   o.push(`<text transform="translate(14 ${fmt(L.top + L.plotH / 2)}) rotate(-90)" text-anchor="middle" fill="${T.muted}">${esc(yTitle[layout])}</text>`);
 
-  if (mean) {
-    bands.forEach((b, i) => {
-      const m = typeof mean[i] === 'number' ? { value: mean[i], from: b.from, to: b.to } : mean[i];
-      o.push(`<line x1="${fmt(edge(m.from, 0))}" x2="${fmt(edge(m.to, 1))}" y1="${fmt(y(m.value))}" y2="${fmt(y(m.value))}" stroke="${T.hues[hueOrder[i]]}" stroke-width="3"/>`);
-    });
-  }
+  const drawMean = () => mean?.forEach((entry, i) => {
+    const m = typeof entry === 'number' ? { value: entry, from: bands[i].from, to: bands[i].to } : entry;
+    const line = (stroke, width) => `<line x1="${fmt(edge(m.from, 0))}" x2="${fmt(edge(m.to, 1))}" y1="${fmt(y(m.value))}" y2="${fmt(y(m.value))}" stroke="${stroke}" stroke-width="${width}"/>`;
+    if (meanOnTop) o.push(line(T.paper, 6));
+    o.push(line(T.hues[hueOrder[m.band ?? i]], 3));
+  });
+  if (!meanOnTop) drawMean();
   markers.forEach((m) => {
     const mx = fmt(x(m.date));
     o.push(`<line x1="${mx}" x2="${mx}" y1="${L.top - 24}" y2="${bottom}" stroke="${T.ink}" stroke-width="${m.solid ? 2 : 1.5}"${m.solid ? '' : ' stroke-dasharray="2 3"'}/>`);
@@ -83,7 +84,7 @@ function render({ layout, theme, bars, colourByBand, first, last, step = 1, hueO
   });
   if (bars) {
     const slot = plotW / span;
-    const barShare = layout === 'narrow' ? 0.58 : 0.7;
+    const barShare = barShareFor[layout] ?? (layout === 'narrow' ? 0.58 : 0.7);
     series[0].forEach((p) => {
       const top = y(p.value);
       const tone = T.hues[hueOrder[bandIndex(p.date)]];
@@ -94,6 +95,27 @@ function render({ layout, theme, bars, colourByBand, first, last, step = 1, hueO
     runs.forEach((run) => {
       const pts = run.points.map((p) => `${fmt(x(p.date))},${fmt(y(p.value))}`).join(' ');
       o.push(`<polyline points="${pts}" fill="none" stroke="${run.tone ?? T.ink}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`);
+    });
+  });
+  if (meanOnTop) drawMean();
+  dashedMean.forEach((m) => {
+    o.push(`<line x1="${fmt(edge(m.from, 0))}" x2="${fmt(edge(m.to, 1))}" y1="${fmt(y(m.value))}" y2="${fmt(y(m.value))}" stroke="${T.ink}" stroke-width="1.5" stroke-dasharray="6 4"/>`);
+  });
+  if (dots) {
+    const r = layout === 'narrow' ? 2.6 : 4.5;
+    dots.forEach((p) => {
+      const tone = T.hues[hueOrder[bandIndex(p.date)]];
+      const fill = p.filled ? tone : T.paper;
+      o.push(`<circle cx="${fmt(x(p.date))}" cy="${fmt(y(p.value))}" r="${p.filled ? r : r - 0.6}" fill="${fill}" stroke="${tone}" stroke-width="${p.filled ? 0 : layout === 'narrow' ? 1.3 : 2}"/>`);
+    });
+  }
+  brackets.forEach((b) => {
+    const [bx0, bx1, by] = [edge(b.from, 0.15), edge(b.to, 0.85), y(b.value)];
+    o.push(`<path d="M${fmt(bx0)} ${fmt(by + 6)} V${fmt(by)} H${fmt(bx1)} V${fmt(by + 6)}" fill="none" stroke="${T.ink}" stroke-width="1.5"/>`);
+    const bl = b.lines[layout];
+    bl.forEach((line, i) => {
+      const anchorEnd = b.anchorEnd?.[layout];
+      o.push(`<text x="${fmt(anchorEnd ? L.w - L.right : (bx0 + bx1) / 2)}" y="${fmt(by - 7 - (bl.length - 1 - i) * (L.font + 2))}" text-anchor="${anchorEnd ? 'end' : 'middle'}" fill="${T.ink}" stroke="${T.paper}" stroke-width="4" stroke-linejoin="round" paint-order="stroke">${esc(line)}</text>`);
     });
   });
   if (guide) {
@@ -109,6 +131,10 @@ function render({ layout, theme, bars, colourByBand, first, last, step = 1, hueO
   keyLines.forEach((line, i) => {
     const ky = bottom + 34 + 14 + i * L.keyRow - 4;
     const x0 = layout === 'narrow' ? 4 : L.left - 8;
+    if (line.dot) {
+      const tone = T.hues[line.dot.hue];
+      o.push(`<circle cx="${x0 + 6}" cy="${ky - 5}" r="5" fill="${line.dot.filled ? tone : T.paper}" stroke="${tone}" stroke-width="2"/>`);
+    }
     if (line.swatch !== undefined) o.push(`<rect x="${x0}" y="${ky - 11}" width="12" height="12" rx="2" fill="${T.hues[line.swatch]}"/>`);
     o.push(`<text x="${x0 + 18}" y="${ky}" fill="${line.indent ? T.muted : T.ink}">${esc(line.text)}</text>`);
   });
@@ -269,6 +295,136 @@ const alertsChart = {
   },
 };
 
+const median = (values) => {
+  const sorted = [...values].sort((a, b) => a - b);
+  const mid = sorted.length >> 1;
+  return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+};
+const averageOf = (values) => values.reduce((a, b) => a + b, 0) / values.length;
+const BLUISH_GREEN = {
+  light: { hues: [...THEMES.light.hues, '#009E73'], bandOpacities: [...THEMES.light.bandOpacities, 0.07] },
+  dark: { hues: [...THEMES.dark.hues, '#3DC9A0'], bandOpacities: [...THEMES.dark.bandOpacities, 0.16] },
+};
+const inRange = (rows, from, to) => rows.filter((r) => r.date >= from && r.date <= to);
+
+const listPrice = JSON.parse(readFileSync('src/data/chart-spend-list-price.json', 'utf8'));
+const CAP = { from: '2026-09-28', to: '2026-10-02' };
+const UNCAPPED = { from: '2026-10-03', to: '2026-10-14' };
+const COMPACT_250K = { from: '2026-10-16', to: '2026-11-14' };
+const indexesIn = (period) => inRange(listPrice, period.from, period.to).map((r) => r.index);
+const capMedian = Math.round(median(indexesIn(CAP)));
+const uncappedAverage = Math.round(averageOf(indexesIn(UNCAPPED)));
+const uncappedMedian = Math.round(median(indexesIn(UNCAPPED)));
+const compactMedian = Math.round(median(indexesIn(COMPACT_250K)));
+const compactAverage = Math.round(averageOf(indexesIn(COMPACT_250K)));
+const yListTitle = 'Daily spend at list price (uncapped average = 100)';
+const listPriceNote = {
+  wide: ['Index: uncapped average = 100. List price from my transcripts, not the', 'billed spend above. Days without use left out; 15 Oct excluded', '(setting written that morning).'],
+  narrow: ['Index: uncapped average = 100.', 'List price from my transcripts,', 'not the billed spend above.', 'Days without use left out;', '15 Oct excluded (setting', 'written that morning).'],
+};
+
+const spendListPriceChart = {
+  bars: true,
+  meanOnTop: true,
+  bandLabelDx: { narrow: [-6, 6, 12] },
+  hueOrder: [1, 2, 3],
+  bandLabels: [['Old cap', 'Cap'], ['Uncapped', 'No cap'], ['250k']],
+  palette: BLUISH_GREEN,
+  first: CAP.from,
+  last: COMPACT_250K.to,
+  yMax: 400,
+  yStep: 100,
+  yFormat: String,
+  yTitle: { wide: yListTitle, narrow: yListTitle },
+  series: [listPrice.map((r) => ({ date: r.date, value: r.index }))],
+  bands: [CAP, UNCAPPED, COMPACT_250K],
+  mean: [capMedian, uncappedMedian, compactMedian],
+  dashedMean: [{ value: compactAverage, ...COMPACT_250K }],
+  labels: [
+    { value: capMedian, dy: -6, date: CAP.from, dx: -5, lines: { wide: [`median ${capMedian}`], narrow: [`median ${capMedian}`] } },
+    { value: uncappedMedian, dy: -6, date: UNCAPPED.to, dx: 6, anchorEnd: true, lines: { wide: [`median ${uncappedMedian}`], narrow: [`median ${uncappedMedian}`] } },
+    { value: compactAverage, dy: -6, lines: { wide: [`mean ${compactAverage}`], narrow: [`mean ${compactAverage}`] } },
+    { value: compactMedian, dy: -3, lines: { wide: [`median ${compactMedian}`], narrow: [`median ${compactMedian}`] } },
+  ],
+  brackets: [{ from: '2026-11-02', to: '2026-11-06', value: 215, lines: { wide: ['Build week: 71% of', 'spend since 27 Oct'], narrow: ['Build week:', '71% of spend', 'since 27 Oct'] }, anchorEnd: { narrow: true } }],
+  markers: [
+    { date: '2026-10-16', side: 'left', solid: true, lines: { wide: ['Setting changed'], narrow: ['Setting', 'changed'] } },
+    { date: '2026-10-27', side: 'right', lines: { wide: ['Rules added'], narrow: ['Rules', 'added'] } },
+  ],
+  xTicks: { wide: ['2026-09-28', '2026-10-12', '2026-10-26', '2026-11-09'], narrow: ['2026-09-28', '2026-10-12', '2026-10-26', '2026-11-09'] },
+  key: {
+    wide: [
+      { text: `Old cap, 28 Sep–2 Oct, median ${capMedian}`, swatch: 1 },
+      { text: `Uncapped, 3–14 Oct, average ${uncappedAverage}`, swatch: 2 },
+      { text: `Auto-compact 250k, 16 Oct–14 Nov, median ${compactMedian}, average ${compactAverage}`, swatch: 3 },
+      ...listPriceNote.wide.map((text) => ({ text, indent: true })),
+    ],
+    narrow: [
+      { text: 'Old cap', swatch: 1 },
+      { text: `28 Sep–2 Oct, median ${capMedian}`, indent: true },
+      { text: 'Uncapped', swatch: 2 },
+      { text: `3–14 Oct, average ${uncappedAverage}`, indent: true },
+      { text: 'Auto-compact 250k', swatch: 3 },
+      { text: `16 Oct–14 Nov, median ${compactMedian}`, indent: true },
+      { text: `average ${compactAverage}`, indent: true },
+      ...listPriceNote.narrow.map((text) => ({ text, indent: true })),
+    ],
+  },
+};
+
+const mornings = JSON.parse(readFileSync('src/data/chart-morning-context.json', 'utf8'));
+const MORNING_PERIODS = [
+  { from: '2026-10-03', to: '2026-10-14' },
+  { from: '2026-10-16', to: '2026-10-26' },
+  { from: '2026-10-27', to: '2026-11-14' },
+];
+const morningMedian = (period) => Math.round(median(inRange(mornings, period.from, period.to).map((r) => r.tokens)) / 1000);
+const [medianBefore, medianFirstWeeks, medianAfterRules] = MORNING_PERIODS.map(morningMedian);
+const FIRE_POINT_K = 218;
+const morningContextChart = {
+  meanOnTop: true,
+  hueOrder: [2, 3],
+  bandLabels: [['Uncapped', 'No cap'], ['250k']],
+  palette: BLUISH_GREEN,
+  first: '2026-10-03',
+  last: '2026-11-14',
+  yMax: 700,
+  yStep: 200,
+  yFormat: (v) => (v === 0 ? '0' : `${v}k`),
+  yTitle: { wide: 'First-call context each morning (tokens)', narrow: 'First-call context each morning (tokens)' },
+  series: [],
+  dots: mornings.map((r) => ({ date: r.date, value: r.tokens / 1000, filled: r.carried })),
+  bands: [UNCAPPED, COMPACT_250K],
+  mean: [
+    { value: medianBefore, ...MORNING_PERIODS[0], band: 0 },
+    { value: medianFirstWeeks, ...MORNING_PERIODS[1], band: 1 },
+    { value: medianAfterRules, ...MORNING_PERIODS[2], band: 1 },
+  ],
+  guide: { value: FIRE_POINT_K, label: { wide: `Fires at ~${FIRE_POINT_K}k (set to 250k)`, narrow: `Fires at ~${FIRE_POINT_K}k` } },
+  labels: [
+    { value: medianBefore, dy: -6, date: UNCAPPED.to, dx: 6, anchorEnd: true, lines: { wide: [`median ${medianBefore}k`], narrow: [`${medianBefore}k`] } },
+  ],
+  brackets: [{ from: '2026-10-27', to: '2026-11-14', value: 340, lines: { wide: ['No change after the rules'], narrow: ['No change', 'after the rules'] } }],
+  markers: [
+    { date: '2026-10-16', side: 'left', solid: true, lines: { wide: ['Setting changed'], narrow: ['Setting', 'changed'] } },
+    { date: '2026-10-27', side: 'right', lines: { wide: ['Rules added'], narrow: ['Rules', 'added'] } },
+  ],
+  xTicks: { wide: ['2026-10-05', '2026-10-12', '2026-10-19', '2026-10-26', '2026-11-02', '2026-11-09'], narrow: ['2026-10-05', '2026-10-19', '2026-11-02'] },
+  key: {
+    wide: [
+      { dot: { hue: 3, filled: true }, text: "Started in an earlier day's session" },
+      { dot: { hue: 3, filled: false }, text: 'Fresh session' },
+      { text: `Lines are medians: ${medianBefore}k, then ${medianFirstWeeks}k, then ${medianAfterRules}k.`, indent: true },
+    ],
+    narrow: [
+      { dot: { hue: 3, filled: true }, text: "Started in an earlier day's session" },
+      { dot: { hue: 3, filled: false }, text: 'Fresh session' },
+      { text: 'Lines are medians:', indent: true },
+      { text: `${medianBefore}k, then ${medianFirstWeeks}k, then ${medianAfterRules}k.`, indent: true },
+    ],
+  },
+};
+
 const SURVEY_ROWS = [
   { label: 'Visit less for simple questions', value: 64.1, hue: 0, icon: 'eye' },
   { label: 'Contribute less', value: 26.5, hue: 0, icon: 'compose' },
@@ -321,7 +477,7 @@ function renderSurvey({ layout, theme }) {
   return frame(layout, theme, height, '<!-- Icons: Stacks Icons, Apache-2.0, Stack Exchange Inc. -->\n' + o.join('\n') + '\n', SO_FONT);
 }
 
-const definitions = { 'spend-billing': spendBillingChart, 'context-bars': contextBars, 'alerts-weekly': alertsChart };
+const definitions = { 'spend-billing': spendBillingChart, 'context-bars': contextBars, 'alerts-weekly': alertsChart, 'spend-list-price': spendListPriceChart, 'morning-context': morningContextChart };
 const renderers = { 'so-ai-usage': renderSurvey };
 
 

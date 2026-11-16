@@ -3,6 +3,9 @@ title: I was right about my AI coding bill for the wrong reason
 description: "My Claude Code spend fell two-thirds, and my habits weren't why. A default capped sessions at about 167k tokens. When an update lifted it on 2 October, spend doubled."
 tldr: "My Claude Code spend really did fall two-thirds after I left Opus 4.7, but not because of my habits. A Claude Code default capped my sessions at about 167k tokens, and when an update lifted it on 2 October, spend doubled. Pin the defaults that drive cost, watch daily spend rather than session cost, and check the cause against the bill."
 date: 2026-10-16
+updated: 2026-11-19
+updateNote: Added the after numbers for 16 October to 14 November.
+updateSection: What happened next
 cover: images/writing/ai-coding-bill-wrong-reason-cover-light.webp
 coverDark: images/writing/ai-coding-bill-wrong-reason-cover-dark.webp
 ogImage: images/writing/ai-coding-bill-wrong-reason-og.png
@@ -78,8 +81,30 @@ If I could have the right number for the wrong reason, with a status line on scr
 - Org-level usage dashboards are infrastructure work. Don't wait for them. A billing export, broken down by day and model, gets you most of the way today.
 - Write down which defaults drive cost and check them after every update, as a team, not one engineer at a time.
 
-## What's next
+## What happened next
 
-Instead of trusting myself to clear every evening, I've set auto-compact to 250k globally and for every subagent. I'll measure the next two weeks, 16 to 29 October, and publish the real "after" in early November, including whether a fixed compaction point does what my evening clear didn't.
+I measured a full month, 16 October to 14 November, from the same transcripts. On a typical day, spend fell by about 70% against the uncapped weeks, and landed below where the old cap had it. The average fell less, about 45%, and is still about 14% above the old cap, because one build week in early November carried seven in ten dollars of the second half's spend. The setting caps how big each call gets, not how much I work. Per call, cost is down about 60%, roughly back to the old cap.
+
+These numbers are list prices from my transcripts, not the bill, so the chart has its own index. Between the old cap and the uncapped weeks it shows the same ratio as the billed chart above.
+
+<figure class="chart" data-testid="chart-spend-list-price">
+<p class="chart-title">The typical day fell 70% the day I pinned auto-compact. The rules on 27 October changed nothing.</p>
+<picture class="chart-light"><source media="(max-width: 639px)" srcset="/me/images/charts/spend-list-price-light-narrow.svg" width="280" height="613"><img src="/me/images/charts/spend-list-price-light.svg" width="640" height="476" alt="Bar chart of daily spend at list price from my transcripts, indexed so the average of the uncapped weeks, 3 to 14 October, is 100. This is a different index from the billed-spend chart above. The typical day was 47 under the old cap and 99 in the uncapped weeks. After I set auto-compact to 250k on 16 October the typical day fell to 29. The average was 55 because 2 to 6 November, a build week with days between 91 and 194, made up 71% of spend from 27 October. Markers show the setting change on 16 October and the extra rules on 27 October, which made no visible difference."></picture>
+<picture class="chart-dark"><source media="(max-width: 639px)" srcset="/me/images/charts/spend-list-price-dark-narrow.svg" width="280" height="613"><img src="/me/images/charts/spend-list-price-dark.svg" width="640" height="476" alt="Bar chart of daily spend at list price from my transcripts, indexed so the average of the uncapped weeks, 3 to 14 October, is 100. This is a different index from the billed-spend chart above. The typical day was 47 under the old cap and 99 in the uncapped weeks. After I set auto-compact to 250k on 16 October the typical day fell to 29. The average was 55 because 2 to 6 November, a build week with days between 91 and 194, made up 71% of spend from 27 October. Markers show the setting change on 16 October and the extra rules on 27 October, which made no visible difference."></picture>
+</figure>
+
+The setting fires at about 218k, not 250k, because Claude Code keeps a buffer. Only one session went far past it: a single PDF read jumped it from about 190k to about 860k in one step. The limit is checked between turns, not inside one.
+
+Eleven days in, I added rules to help the habit along: Claude nudges me to clear when I switch tasks, and reminds me to wrap up before four. On top of the setting, they changed nothing I can measure, though that's 7 or 8 weekdays a side, with different work in each. The cost drop happened the day the setting changed and stayed flat after the rules went in. I clear a bit more often and sessions got shorter, but both had started before the rules existed. I followed 4 of 16 nudges.
+
+The habit still didn't happen. Most mornings I still picked up yesterday's session, though fewer than before: about six in ten, down from nine. It matters less now. The context a morning carries over fell from about 330k tokens to around 80k. One line of config didn't build the habit. It made skipping it cheap.
+
+<figure class="chart" data-testid="chart-morning-context">
+<p class="chart-title">Six in ten mornings still start in yesterday's session. Each now carries a quarter of what it did.</p>
+<picture class="chart-light"><source media="(max-width: 639px)" srcset="/me/images/charts/morning-context-light-narrow.svg" width="280" height="451"><img src="/me/images/charts/morning-context-light.svg" width="640" height="410" alt="Dot plot of the first call of each morning, 3 October to 14 November, showing how many tokens of context it carried. In the uncapped weeks 11 of 12 mornings started in an earlier day's session, with a median of about 331k tokens. After I set auto-compact to 250k on 16 October no morning was above about 215k, and the median was about 79k, then about 76k after the extra rules on 27 October. 18 of the 28 mornings since 16 October, six in ten, still carried over from an earlier day."></picture>
+<picture class="chart-dark"><source media="(max-width: 639px)" srcset="/me/images/charts/morning-context-dark-narrow.svg" width="280" height="451"><img src="/me/images/charts/morning-context-dark.svg" width="640" height="410" alt="Dot plot of the first call of each morning, 3 October to 14 November, showing how many tokens of context it carried. In the uncapped weeks 11 of 12 mornings started in an earlier day's session, with a median of about 331k tokens. After I set auto-compact to 250k on 16 October no morning was above about 215k, and the median was about 79k, then about 76k after the extra rules on 27 October. 18 of the 28 mornings since 16 October, six in ten, still carried over from an earlier day."></picture>
+</figure>
+
+Same caveats as before: small samples, and nothing here shows I delivered more.
 
 If you run coding agents across a team: how do you find out a default changed before the bill tells you?

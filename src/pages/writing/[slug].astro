@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import { LINKEDIN_PROFILE_URL } from '../../config';
 import { formatDate as fmt } from '../../lib/format-date.js';
+import { sectionId } from '../../lib/section-id.js';
 import { readingMinutes } from '../../lib/reading-time.js';
 
 export async function getStaticPaths() {
@@ -12,7 +13,7 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
-const { title, description, tldr, date, updated, updateNote, linkedin, ogImage } = entry.data;
+const { title, description, tldr, date, updated, updateNote, updateSection, linkedin, ogImage } = entry.data;
 const minutesToRead = readingMinutes(entry.body ?? '');
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const siteRoot = new URL(`${base}/`, Astro.site).toString();
@@ -39,7 +40,7 @@ const jsonLd = {
       <h1 class="display-lg text-4xl md:text-6xl" data-testid="essay-title">{title}</h1>
       <p class="meta mt-6" data-testid="essay-date"><time datetime={date.toISOString()}>{fmt(date)}</time> · <span data-testid="essay-reading-time">{minutesToRead} min read</span></p>
       {updated && (
-        <p class="meta mt-1" data-testid="essay-updated">Updated <time datetime={updated.toISOString()}>{fmt(updated)}</time>{updateNote && `: ${updateNote}`}</p>
+        <p class="meta mt-1" data-testid="essay-updated">Updated <time datetime={updated.toISOString()}>{fmt(updated)}</time>{updateNote && `: ${updateNote}`}{updateSection && <> <a href={`#${sectionId(updateSection)}`} data-testid="essay-updated-link">{updateSection} →</a></>}</p>
       )}
     </header>
     <aside class="tldr max-w-3xl mx-auto mt-10" data-testid="essay-tldr" aria-label="TL;DR">

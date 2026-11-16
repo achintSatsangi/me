@@ -35,7 +35,7 @@ test('the essay embeds a light and a dark picture per chart, with alt text', () 
 
 test('charts carry no dollar sign: SVGs, chart data, embeds', () => {
   const files = readdirSync(CHART_DIR).map((f) => `${CHART_DIR}/${f}`);
-  files.push('src/data/chart-spend-billing.json', 'src/data/chart-context.json');
+  files.push('src/data/chart-spend-billing.json', 'src/data/chart-context.json', 'src/data/chart-spend-list-price.json', 'src/data/chart-morning-context.json');
   for (const file of files) {
     const text = readFileSync(file, 'utf8');
     assert.ok(!text.includes('$'), `${file} contains "$"`);
@@ -51,6 +51,22 @@ test('spend data is indexed, never raw amounts', () => {
     return v.reduce((a, b) => a + b, 0) / v.length;
   };
   assert.ok(Math.abs(mean('A') - 100) < 1);
+});
+
+test('list-price spend is indexed to the uncapped average, active days only', () => {
+  const rows = JSON.parse(readFileSync('src/data/chart-spend-list-price.json', 'utf8'));
+  for (const row of rows) assert.deepEqual(Object.keys(row), ['date', 'index']);
+  const uncapped = rows.filter((r) => r.date >= '2026-10-03' && r.date <= '2026-10-14').map((r) => r.index);
+  assert.equal(uncapped.length, 12);
+  assert.ok(Math.abs(uncapped.reduce((a, b) => a + b, 0) / uncapped.length - 100) < 0.5);
+  assert.ok(rows.every((r) => r.index > 0 && r.date !== '2026-10-15'));
+});
+
+test('morning context data: one row per morning, tokens and carry-over only', () => {
+  const rows = JSON.parse(readFileSync('src/data/chart-morning-context.json', 'utf8'));
+  for (const row of rows) assert.deepEqual(Object.keys(row), ['date', 'tokens', 'carried']);
+  assert.equal(rows.length, 40);
+  assert.equal(rows.filter((r) => r.carried).length, 29);
 });
 
 test('only listed charts have SVGs on disk', () => {
