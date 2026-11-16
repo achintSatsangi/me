@@ -3,7 +3,7 @@ title: I was right about my AI coding bill for the wrong reason
 description: "My Claude Code spend fell two-thirds, and my habits weren't why. A default capped sessions at about 167k tokens. When an update lifted it on 2 October, spend doubled."
 tldr: "My Claude Code spend really did fall two-thirds after I left Opus 4.7, but not because of my habits. A Claude Code default capped my sessions at about 167k tokens, and when an update lifted it on 2 October, spend doubled. Pin the defaults that drive cost, watch daily spend rather than session cost, and check the cause against the bill."
 date: 2026-10-16
-updated: 2026-11-19
+updated: 2026-11-16
 updateNote: Added the after numbers for 16 October to 14 November.
 updateSection: What happened next
 cover: images/writing/ai-coding-bill-wrong-reason-cover-light.webp
