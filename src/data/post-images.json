@@ -134,5 +134,31 @@
   "https://www.linkedin.com/feed/update/urn%3Ali%3AugcPost%3A7480635887530278912": {
     "file": "worldcup-replay-mode.webp",
     "alt": "Phone screenshot of the World Cup site: radial bracket with flags in concentric rings, Replay tab next to Radial and Interactive"
+  },
+  "https://www.linkedin.com/feed/update/urn:li:ugcPost:7543247150449717248/": {
+    "file": "skydive-video-still.webp",
+    "alt": "Video still: an agent clicks download on a list of files while a terminal shows it thinking, and the files fly into a folder whose counter reads 8"
+  },
+  "https://www.linkedin.com/feed/update/urn:li:share:7527939635642044416/": {
+    "file": "bill-after-spend-list-price.webp",
+    "alt": "Bar chart of daily Claude Code spend at list price, indexed so the uncapped average is 100: median 99 uncapped, median 29 after auto-compact was pinned at 250k on 16 Oct, with a build week as the spike",
+    "article": "https://achintsatsangi.github.io/me/writing/ai-coding-bill-wrong-reason/#what-happened-next"
+  },
+  "https://www.linkedin.com/feed/update/urn:li:share:7527818129016528896/": {
+    "file": "i-solved-it-with-claude-cover.webp",
+    "alt": "Cover of the essay I solved it with Claude. Nobody else will find it.",
+    "article": "https://achintsatsangi.github.io/me/writing/i-solved-it-with-claude/"
+  },
+  "https://www.linkedin.com/feed/update/urn:li:ugcPost:7523247153591508992/": {
+    "images": [
+      {
+        "file": "persona-vote-a-minifig.webp",
+        "alt": "Option A: a Lego minifig built out of handwritten notes, holding a wrench"
+      },
+      {
+        "file": "persona-vote-b-android.webp",
+        "alt": "Option B: a Vision-style android with notes glowing where its heart would be"
+      }
+    ]
   }
 }
