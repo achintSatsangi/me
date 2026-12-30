@@ -55,3 +55,17 @@ const jsonLd = {
     </p>
   </article>
 </Layout>
+
+<script>
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reducedMotion) {
+    const player = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        const video = target as HTMLVideoElement;
+        if (isIntersecting) video.play().catch(() => {});
+        else video.pause();
+      }
+    }, { threshold: 0.5 });
+    document.querySelectorAll<HTMLVideoElement>('.essay video').forEach((video) => player.observe(video));
+  }
+</script>
