@@ -6,6 +6,7 @@ date: 2026-12-31
 cover: images/writing/i-stopped-using-ai-halfway-cover-light.webp
 coverDark: images/writing/i-stopped-using-ai-halfway-cover-dark.webp
 ogImage: images/writing/i-stopped-using-ai-halfway-og.png
+linkedin: https://www.linkedin.com/feed/update/urn:li:activity:7544374022692577280/
 ---
 
 2026 should have been my quietest year in a while. From February to May I was home with the kids on paternity leave: no code, no posts, no pull requests. Here is how it compares with the two years before.

@@ -2,9 +2,9 @@ import { test, expect } from '@playwright/test';
 import { BASE } from '../base.mjs';
 import { CHARTS } from '../scripts/charts.mjs';
 
-const ESSAY = `${BASE}/writing/i-solved-it-with-claude/`;
+for (const { testid: id, essay } of CHARTS) {
+  const ESSAY = `${BASE}/writing/${essay}/`;
 
-for (const { testid: id } of CHARTS) {
   test(`${id}: only the active theme variant shows, and the toggle swaps it`, async ({ page }) => {
     await page.goto(ESSAY);
     const chart = page.getByTestId(id);
